@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Una carta para ti</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#7c0a1e">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#980a22;font:400 20px/1.45 Georgia,serif}p{background:#fbf3f1;color:#33060f;padding:22px 28px;max-width:17em;text-align:center;margin:20px;box-shadow:0 10px 26px #3a000c80}</style></head><body><p id="m">Abriendo…</p>
+<script>(async()=>{const m=document.getElementById("m"),K="hilo-llave",[id,c]=location.hash.slice(1).split(".");let k=c;try{k=c||localStorage.getItem(K)}catch(e){}
+if(!k){m.textContent="Esta página se abre escaneando una de las tarjetas.";return}
+if(!window.DecompressionStream||!window.crypto||!crypto.subtle){m.textContent="Tu navegador es muy antiguo para abrirla. Actualízalo o prueba con otro celular.";return}
+let r;try{r=await fetch("hilo.bin");if(!r.ok)throw 0;r=new Uint8Array(await r.arrayBuffer())}catch(e){m.textContent="No hay conexión. Revisa tu internet y vuelve a escanear la tarjeta.";return}
+let h;try{const b=Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0)),q=await crypto.subtle.importKey("raw",b,"AES-GCM",false,["decrypt"]),z=await crypto.subtle.decrypt({name:"AES-GCM",iv:r.slice(0,12)},q,r.slice(12));
+h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(e){m.textContent="Este enlace está incompleto. Vuelve a escanear la tarjeta.";return}
+try{localStorage.setItem(K,k)}catch(e){}history.replaceState(null,"","#"+(id||"inicio"));document.open();document.write(h);document.close()})()</script></body></html>
